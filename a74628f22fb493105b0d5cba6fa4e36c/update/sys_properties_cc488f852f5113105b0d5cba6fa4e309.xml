@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_properties">
+    <sys_properties action="INSERT_OR_UPDATE">
+        <choices/>
+        <description>Groq Cloud API key for OneAlert semantic severity triage</description>
+        <ignore_cache>true</ignore_cache>
+        <is_private>true</is_private>
+        <name>x_2332159_oneale_0.groq_api_key</name>
+        <read_roles>admin</read_roles>
+        <suffix>groq_api_key</suffix>
+        <sys_class_name>sys_properties</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-20 05:53:14</sys_created_on>
+        <sys_id>cc488f852f5113105b0d5cba6fa4e309</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_2332159_oneale_0.groq_api_key</sys_name>
+        <sys_package display_value="OneAlert - Traffic Incident Management" source="x_2332159_oneale_0">a74628f22fb493105b0d5cba6fa4e36c</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OneAlert - Traffic Incident Management">a74628f22fb493105b0d5cba6fa4e36c</sys_scope>
+        <sys_update_name>sys_properties_cc488f852f5113105b0d5cba6fa4e309</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-20 05:53:14</sys_updated_on>
+        <type>password2</type>
+        <value/>
+        <write_roles>admin</write_roles>
+    </sys_properties>
+    <sys_translated_text action="delete_multiple" query="documentkey=cc488f852f5113105b0d5cba6fa4e309"/>
+</record_update>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="" label="Traffic Incident" language="en" table="x_2332159_oneale_0_traffic_incident">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element/>
+            <help/>
+            <hint/>
+            <label>Traffic Incident</label>
+            <language>en</language>
+            <name>x_2332159_oneale_0_traffic_incident</name>
+            <plural>Traffic Incidents</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-11-30 08:10:26</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Traffic Incident</sys_name>
+            <sys_package display_value="OneAlert - Traffic Incident Management" source="x_2332159_oneale_0">a74628f22fb493105b0d5cba6fa4e36c</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="OneAlert - Traffic Incident Management">a74628f22fb493105b0d5cba6fa4e36c</sys_scope>
+            <sys_update_name>sys_documentation_x_2332159_oneale_0_traffic_incident__en</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-11-30 08:10:26</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="8f682c3a2fb493105b0d5cba6fa4e342" label="Traffic Incident" max_length="40" name="x_2332159_oneale_0_traffic_incident" type="collection">
+        <element choice="3" label="Incident Type" max_length="40" name="incident_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Vehicle Breakdown" sequence="2" value="vehicle_breakdown"/>
+                <element inactive_on_update="false" label="Traffic Signal Issue" sequence="1" value="traffic_signal_issue"/>
+                <element inactive_on_update="false" label="Accident" sequence="0" value="accident"/>
+                <element inactive_on_update="false" label="Fire Accident" sequence="3" value="fire_accident"/>
+            </choice>
+        </element>
+        <element label="Reported By" max_length="40" name="reported_by" type="string"/>
+        <element label="AI Reasoning" max_length="500" name="ai_reasoning" type="string"/>
+        <element label="Description" max_length="1000" name="description" type="string"/>
+        <element choice="3" label="Severity" max_length="40" name="severity" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Low" sequence="0" value="low"/>
+                <element inactive_on_update="false" label="Medium" sequence="1" value="medium"/>
+                <element inactive_on_update="false" label="High" sequence="2" value="high"/>
+            </choice>
+        </element>
+        <element choice="3" default="new" label="Status" max_length="255" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Resolved" sequence="3" value="resolved"/>
+                <element inactive_on_update="false" label="In Progress" sequence="1" value="in_progress"/>
+                <element inactive_on_update="false" label="New" sequence="0" value="new"/>
+                <element inactive_on_update="false" label="Closed" sequence="4" value="closed"/>
+                <element inactive_on_update="false" label="Dispatched" sequence="2" value="dispatched"/>
+            </choice>
+        </element>
+        <element attributes="edge_encryption_enabled=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element label="Report Count" max_length="40" name="report_count" type="integer"/>
+        <element label="Incident Location" max_length="50" name="incident_location" type="string"/>
+    </element>
+</database>

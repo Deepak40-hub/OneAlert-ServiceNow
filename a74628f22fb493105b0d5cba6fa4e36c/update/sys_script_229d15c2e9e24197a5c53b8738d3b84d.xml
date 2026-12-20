@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>false</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_2332159_oneale_0_traffic_incident</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>OneAlert Duplicate Incident Suppression</name>
+        <order>50</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous) {
+
+    // ==========================================================
+    // 1. DEFAULT INITIALIZATION
+    //    Every incoming report counts as at least one report.
+    // ==========================================================
+
+    var incomingCount = current.getValue('report_count');
+
+    if (incomingCount === null ||
+        incomingCount === '' ||
+        typeof incomingCount === 'undefined') {
+
+        current.setValue('report_count', 1);
+    }
+
+    // ==========================================================
+    // 2. INCOMING VALUES USED FOR DUPLICATE DETECTION
+    // ==========================================================
+
+    var incomingType = current.getValue('incident_type');
+
+    var incomingLocation = String(
+        current.getValue('incident_location') || ''
+    ).trim().toLowerCase();
+
+    // ==========================================================
+    // 3. 30 MINUTE DETECTION WINDOW
+    // ==========================================================
+
+    var windowStart = new GlideDateTime();
+    windowStart.addSeconds(-1800);
+
+    // ==========================================================
+    // 4. QUERY EXISTING ACTIVE INCIDENTS
+    //    Oldest first, so the original report is matched.
+    // ==========================================================
+
+    var dupGR = new GlideRecord('x_2332159_oneale_0_traffic_incident');
+    dupGR.addQuery('incident_type', incomingType);
+    dupGR.addQuery('status', 'NOT IN', 'resolved,closed');
+    dupGR.addQuery('sys_created_on', '>=', windowStart.getValue());
+    dupGR.orderBy('sys_created_on');
+    dupGR.query();
+
+    while (dupGR.next()) {
+
+        var existingLocation = String(
+            dupGR.getValue('incident_location') || ''
+        ).trim().toLowerCase();
+
+        // Case-insensitive, whitespace-trimmed location comparison:
+        // exact match, or either location contains the other.
+        var isMatch = false;
+
+        if (!existingLocation || !incomingLocation) {
+            isMatch = (existingLocation === incomingLocation);
+        } else {
+            isMatch = (existingLocation === incomingLocation) ||
+                (existingLocation.indexOf(incomingLocation) !== -1) ||
+                (incomingLocation.indexOf(existingLocation) !== -1);
+        }
+
+        if (!isMatch) {
+            continue;
+        }
+
+        // ======================================================
+        // 5. INCREMENT THE COUNTER ON THE ORIGINAL INCIDENT
+        // ======================================================
+
+        var existingCount = parseInt(dupGR.getValue('report_count'), 10);
+
+        if (isNaN(existingCount) || existingCount < 1) {
+            existingCount = 1;
+        }
+
+        var updatedCount = existingCount + 1;
+
+        dupGR.setValue('report_count', updatedCount);
+        dupGR.update();
+
+        // ======================================================
+        // 6. INFORM THE REPORTER AND SUPPRESS THE DUPLICATE
+        // ======================================================
+
+        gs.addInfoMessage(
+            'Duplicate report suppressed. This incident is already reported as ' +
+            dupGR.getValue('number') +
+            '. Total reports for this incident: ' + updatedCount + '.'
+        );
+
+        current.setAbortAction(true);
+        return;
+    }
+
+})(current, previous);
+]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-30 16:04:10</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>229d15c2e9e24197a5c53b8738d3b84d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>OneAlert Duplicate Incident Suppression</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="OneAlert - Traffic Incident Management" source="x_2332159_oneale_0">a74628f22fb493105b0d5cba6fa4e36c</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OneAlert - Traffic Incident Management">a74628f22fb493105b0d5cba6fa4e36c</sys_scope>
+        <sys_update_name>sys_script_229d15c2e9e24197a5c53b8738d3b84d</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-11-30 16:04:10</sys_updated_on>
+        <template/>
+        <when>before</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=229d15c2e9e24197a5c53b8738d3b84d"/>
+</record_update>

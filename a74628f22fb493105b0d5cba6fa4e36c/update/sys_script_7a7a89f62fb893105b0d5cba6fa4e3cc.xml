@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>false</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>sys_attachment</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition table="sys_attachment">table_name=x_2332159_oneale_0_traffic_incident^EQ<item endquery="false" field="table_name" goto="false" newquery="false" operator="=" or="false" value="x_2332159_oneale_0_traffic_incident"/>
+            <item endquery="true" field="" goto="false" newquery="false" operator="=" or="false" value=""/>
+        </filter_condition>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>OneAlert Groq Vision Triage</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous /*null when async*/) {
+    try {
+        var contentType = current.getValue('content_type') || '';
+        if (contentType.indexOf('image/') !== 0) {
+            return;
+        }
+
+        var incidentGR = new GlideRecord('x_2332159_oneale_0_traffic_incident');
+        if (!incidentGR.get(current.getValue('table_sys_id'))) {
+            return;
+        }
+
+        if (incidentGR.getValue('ai_reasoning')) {
+            return;
+        }
+
+        var attGR = new GlideRecord('sys_attachment');
+        if (!attGR.get(current.getUniqueValue())) {
+            return;
+        }
+
+        var gsa = new GlideSysAttachment();
+        var imageBase64 = gsa.getContentBase64(attGR);
+        if (!imageBase64) {
+            gs.error('OneAlert Groq Triage: Empty Base64 image for attachment ' + attGR.getUniqueValue());
+            return;
+        }
+
+        var payload = {
+            "model": "qwen/qwen3.8-27b",
+            "temperature": 0.1,
+            "response_format": { "type": "json_object" },
+            "messages": [
+                {
+                    "role": "system",
+                    "content": "You are an AI Traffic Incident Triage Controller for Chennai Traffic Management Centre. Analyze the citizen report and attached scene photo. Classify severity strictly as 'Low', 'Medium', or 'High'. Return ONLY a valid JSON object with two keys: {\"severity\": \"Low|Medium|High\", \"ai_reasoning\": \"concise 1-2 sentence explanation of visual and textual evidence\"}."
+                },
+                {
+                    "role": "user",
+                    "content": [
+                        {
+                            "type": "text",
+                            "text": "Incident Type: " + incidentGR.getDisplayValue('incident_type') +
+                                    "\nLocation: " + incidentGR.getValue('incident_location') +
+                                    "\nDescription: " + incidentGR.getValue('description')
+                        },
+                        {
+                            "type": "image_url",
+                            "image_url": {
+                                "url": "data:" + contentType + ";base64," + imageBase64
+                            }
+                        }
+                    ]
+                }
+            ]
+        };
+
+        var rm = new sn_ws.RESTMessageV2('Groq_OneAlert_Triage', 'Post');
+        rm.setRequestBody(JSON.stringify(payload));
+        var response = rm.execute();
+        var statusCode = response.getStatusCode();
+        var responseBody = response.getBody();
+
+        if (statusCode == 200) {
+            var parsed = JSON.parse(responseBody);
+            var aiJson = JSON.parse(parsed.choices[0].message.content);
+
+            if (aiJson.severity) {
+                incidentGR.setValue('severity', aiJson.severity);
+            }
+            if (aiJson.ai_reasoning) {
+                incidentGR.setValue('ai_reasoning', aiJson.ai_reasoning);
+            }
+            incidentGR.update();
+        } else {
+            gs.error('OneAlert Groq API Error (' + statusCode + '): ' + responseBody);
+        }
+    } catch (ex) {
+        gs.error('OneAlert Groq Triage Exception: ' + ex.message);
+    }
+})(current, previous);]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-30 10:46:22</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>7a7a89f62fb893105b0d5cba6fa4e3cc</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>OneAlert Groq Vision Triage</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="OneAlert - Traffic Incident Management" source="x_2332159_oneale_0">a74628f22fb493105b0d5cba6fa4e36c</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OneAlert - Traffic Incident Management">a74628f22fb493105b0d5cba6fa4e36c</sys_scope>
+        <sys_update_name>sys_script_7a7a89f62fb893105b0d5cba6fa4e3cc</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-11-30 11:11:49</sys_updated_on>
+        <template/>
+        <when>async_always</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=7a7a89f62fb893105b0d5cba6fa4e3cc"/>
+</record_update>
